@@ -53,6 +53,9 @@ jobs:
       - name: Test detector execution controls
         run: npm run test:execution
 
+      - name: Test Dependent Test detection and source mapping
+        run: npm run test:dependent-test
+
       - name: Compare regression corpus
         run: npm run test:corpus
 
