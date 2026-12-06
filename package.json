@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TestSmells/VSCode-Plugin.git"
+    "url": "https://github.com/TestSmells/tsdetect-vscode-extension.git"
   },
   "private": true,
   "engines": {
