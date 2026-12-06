@@ -191,6 +191,7 @@
     "check": "tsc --noEmit -p ./",
     "test:preferences": "node --test test/smell-preferences.test.js",
     "test:execution": "node --test test/execution-control.test.js",
+    "test:dependent-test": "node --test test/dependent-test.test.js",
     "test:corpus": "node scripts/run-regression-corpus.js",
     "package:vsix": "vsce package --out test-smell-detector.vsix"
   },

@@ -171,10 +171,8 @@ The bundled engine exposes the following smell analyzers:
 
 The official TestSmells.org catalog currently documents 19 of these smells.
 Dependent Test and Verbose Test are additional analyzers exposed by the bundled
-tsDetect build. The current Dependent Test analyzer contains an inherited
-comparison bug and cannot produce a finding; it remains listed to accurately
-document the bundled engine's capabilities. Verbose Test remains available,
-while its website documentation is being verified.
+tsDetect build. Dependent Test reports a test method that directly calls another
+recognized test method in the same file.
 
 ## Detector execution and troubleshooting
 
@@ -213,12 +211,10 @@ Common problems include:
   conventions.
 - Some findings can only be placed at class or file level because the engine
   does not always identify the exact expression responsible for the smell.
-- Detection rules, accuracy, and analyzer-specific defects are inherited from
-  the bundled tsDetect engine.
-- Dependent Test is registered by the bundled engine, but its current
-  implementation compares a called-method name with a stream of test-method
-  names. The comparison cannot match, so this analyzer does not currently
-  report findings.
+- Detection rules and accuracy are primarily determined by the bundled tsDetect
+  engine.
+- Dependent Test matches method names within a file. It does not resolve calls
+  across files or infer dependencies caused by shared state or execution order.
 - Dependent Test and Verbose Test are not currently described in the official
   website catalog.
 
@@ -245,13 +241,14 @@ npm run check
 npm run compile
 npm run test:preferences
 npm run test:execution
+npm run test:dependent-test
 npm run test:corpus
 npm run package:vsix
 ```
 
-The preference, execution-control, and corpus tests expect compiled files in
-`out/`, so run `npm run compile` first. The packaging command creates
-`test-smell-detector.vsix`.
+The preference, execution-control, Dependent Test, and corpus checks expect
+compiled files in `out/`, so run `npm run compile` first. The packaging command
+creates `test-smell-detector.vsix`.
 
 GitHub Actions runs these checks for pull requests targeting `main`, pushes to
 `main`, and manual workflow runs. The generated VSIX is uploaded as the
